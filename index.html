@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beni Affeder Misin? ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe6e8;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        h1 {
+            color: #d32f2f;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        #btn-evet {
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+        }
+
+        #btn-hayir {
+            background-color: #e74c3c;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+        }
+
+        /* Başarılı Ekranı Styling */
+        .kalp {
+            font-size: 80px;
+            animation: beat 1s infinite alternate;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="content">
+        <h1 id="soru">Beni affeder misin? ❤️</h1>
+        <div class="buttons">
+            <button id="btn-evet" onclick="kabulEt()">Evet</button>
+            <button id="btn-hayir" onclick="hayiraBasildi()">Hayır</button>
+        </div>
+    </div>
+
+    <script>
+        let evetBoyut = 1.2; // rem cinsinden yazı boyutu
+        let evetPaddingV = 15; // dikey padding
+        let evetPaddingH = 30; // yatay padding
+        let hayirBoyut = 1.2;
+        let hayirPaddingV = 15;
+        let hayirPaddingH = 30;
+
+        function hayiraBasildi() {
+            // Evet butonunu büyüt
+            evetBoyut += 0.6;
+            evetPaddingV += 10;
+            evetPaddingH += 20;
+
+            const btnEvet = document.getElementById('btn-evet');
+            btnEvet.style.fontSize = evetBoyut + 'rem';
+            btnEvet.style.padding = evetPaddingV + 'px ' + evetPaddingH + 'px';
+
+            // Hayır butonunu küçült
+            if (hayirBoyut > 0.2) {
+                hayirBoyut -= 0.2;
+                hayirPaddingV = Math.max(2, hayirPaddingV - 3);
+                hayirPaddingH = Math.max(5, hayirPaddingH - 5);
+
+                const btnHayir = document.getElementById('btn-hayir');
+                btnHayir.style.fontSize = hayirBoyut + 'rem';
+                btnHayir.style.padding = hayirPaddingV + 'px ' + hayirPaddingH + 'px';
+            }
+
+            // Evet butonu ekranı kaplamaya başladığında Hayır'ı gizle
+            if (evetBoyut > 6) {
+                document.getElementById('btn-hayir').style.display = 'none';
+                btnEvet.style.position = 'fixed';
+                btnEvet.style.top = '0';
+                btnEvet.style.left = '0';
+                btnEvet.style.width = '100vw';
+                btnEvet.style.height = '100vh';
+                btnEvet.style.fontSize = '4rem';
+                btnEvet.style.borderRadius = '0';
+            }
+        }
+
+        function kabulEt() {
+            const container = document.getElementById('content');
+            container.innerHTML = `
+                <div class="kalp">💖</div>
+                <h1 style="font-size: 3rem; color: #d32f2f; margin-top: 20px;">
+                    Seni Çok Seviyorum! 🥰
+                </h1>
+                <p style="font-size: 1.5rem; color: #555;">
+                    Söz bir daha seni üzmeyeceğim...
+                </p>
+            `;
+            document.body.style.backgroundColor = '#fff0f3';
+        }
+    </script>
+</body>
+</html>
